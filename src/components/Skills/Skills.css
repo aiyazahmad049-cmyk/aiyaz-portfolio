@@ -1,0 +1,142 @@
+/* ============ Skills ============ */
+.skills-section { background: var(--bg-primary); }
+
+/* ---- Tabs ---- */
+.skill-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.skill-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+}
+
+.skill-tab:hover {
+  border-color: rgba(79,142,247,0.3);
+  color: var(--text-primary);
+}
+
+.skill-tab.active {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(79,142,247,0.3);
+}
+
+/* ---- Bars ---- */
+.skill-bars {
+  max-width: 720px;
+  margin: 0 auto 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* no opacity:0 here — always visible */
+}
+
+.skill-bar-item {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+/* When animate class is present, run the slideIn animation */
+.skill-bars.animate .skill-bar-item {
+  animation: slideIn 0.4s ease forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.skill-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.skill-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.skill-pct {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.skill-bar-track {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent-gradient);
+  border-radius: 4px;
+  animation: fillBar 1s ease forwards 0.3s;
+}
+
+@keyframes fillBar {
+  to { width: var(--fill-width); }
+}
+
+/* ---- Badge Cloud ---- */
+.skills-cloud-wrapper { text-align: center; }
+
+.skills-cloud-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.skills-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.skill-badge {
+  padding: 8px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 100px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  cursor: default;
+}
+
+.skill-badge:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: rgba(79,142,247,0.06);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .skill-tabs { gap: 8px; }
+  .skill-tab { padding: 8px 14px; font-size: 0.78rem; }
+}
